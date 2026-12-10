@@ -250,8 +250,8 @@ private fun InfoColumn(rows: List<Pair<String, String>>, labelWidth: Int, highli
             Row {
                 Text("TX / RX", color = p.muted, fontSize = 11.5.sp, maxLines = 1, softWrap = false, modifier = Modifier.width(labelWidth.dp))
                 FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(net?.let { "%.1f p/s".format(Locale.US, it.txPps) } ?: "--", color = tx, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
-                    Text(net?.let { "%.1f p/s".format(Locale.US, it.rxPps) } ?: "--", color = rx, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text(net?.let { "%.1f KB/s".format(Locale.US, it.txKbs) } ?: "--", color = tx, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text(net?.let { "%.1f KB/s".format(Locale.US, it.rxKbs) } ?: "--", color = rx, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }

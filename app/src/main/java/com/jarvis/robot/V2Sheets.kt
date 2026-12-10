@@ -133,7 +133,7 @@ fun V2DetailsList(state: MainUiState) {
         "HEAP" to (s?.heapLargestKb?.let { "$it KB" } ?: "--"),
         "WIFI" to (s?.rssi?.let { "$it dBm" } ?: "--"),
         "AUDIO" to (s?.let { fmtAudio(it) } ?: "--"),
-        "TX / RX" to (state.netRate?.let { "%.1f / %.1f p/s".format(Locale.US, it.txPps, it.rxPps) } ?: "--"),
+        "TX / RX" to (state.netRate?.let { "%.1f / %.1f KB/s".format(Locale.US, it.txKbs, it.rxKbs) } ?: "--"),
     )
     V2Card {
         rows.forEachIndexed { i, (k, value) ->

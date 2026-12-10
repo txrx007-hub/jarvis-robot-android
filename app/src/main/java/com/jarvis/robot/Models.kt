@@ -45,17 +45,17 @@ data class Status(
     val eyes: Boolean? = null,
 )
 
-/** The robot's Wi-Fi traffic in packets per second (Tx = sent, Rx = received), worked out from two readings of its counters (/api/net). */
-data class NetRate(val txPps: Double, val rxPps: Double)
+/** The robot's Wi-Fi traffic in kilobytes (1000 bytes) per second (Tx = sent, Rx = received), worked out from two readings of its counters (/api/net). */
+data class NetRate(val txKbs: Double, val rxKbs: Double)
 
 /** One reading of the robot's traffic counters (GET /api/net). */
-data class NetCounters(val txPkts: Long, val rxPkts: Long, val tMs: Long)
+data class NetCounters(val txBytes: Long, val rxBytes: Long, val tMs: Long)
 
 /** The rate between two readings; null when there is no earlier one, the robot restarted in between (counters went back) or no time passed. */
 fun netRate(prev: NetCounters?, now: NetCounters): NetRate? {
-    if (prev == null || now.tMs <= prev.tMs || now.txPkts < prev.txPkts || now.rxPkts < prev.rxPkts) return null
+    if (prev == null || now.tMs <= prev.tMs || now.txBytes < prev.txBytes || now.rxBytes < prev.rxBytes) return null
     val s = (now.tMs - prev.tMs) / 1000.0
-    return NetRate((now.txPkts - prev.txPkts) / s, (now.rxPkts - prev.rxPkts) / s)
+    return NetRate((now.txBytes - prev.txBytes) / s / 1000.0, (now.rxBytes - prev.rxBytes) / s / 1000.0)
 }
 
 enum class Kind { INT, BOOL, HUNDREDTHS, TIME, ENUM, TEXT }
@@ -446,6 +446,19 @@ val VOICE_COMMANDS: List<Pair<String, List<VoiceCommand>>> = listOf(
         VoiceCommand("Space station", "“where is the ISS”, “show the space station”: a world map with a dot where the station is, and what it flies over", instant = true),
         VoiceCommand("Picture of the day", "“show the astronomy picture of the day”, “NASA picture of the day”: today's NASA photo with its title", instant = true),
         VoiceCommand("Ticker and list", "The prices also scroll along the bottom of the idle screen. Switch that off and edit the watchlist in the Screens card of the backend page", instant = true),
+    ),
+    "Instant: plane radar" to listOf(
+        VoiceCommand("Planes overhead", "“what planes are overhead?”, “which planes are flying nearby?”, “show me the radar”, “plane radar”: Jarvis says how many planes are around and which one is nearest (airline, type, where from and where to), shows a radar of them for 20 seconds, then a live map with a turning green sweep for 15 seconds", instant = true),
+        VoiceCommand("Ask about it", "Within 3 minutes, about the nearest plane: “how fast is it flying?”, “how high is it?”, “where is it going?”, “which way is it flying?”", instant = true),
+        VoiceCommand("Plane alert", "“plane alerts on” / “plane alerts off”: Jarvis says “Look up: a KLM Boeing 737 is flying past…” when a plane flies over close and low (not at night and not too often: the distance, the height and the pause between alerts are set in data/.planes.json on the backend)", instant = true),
+    ),
+    "Instant: rain radar and weather" to listOf(
+        VoiceCommand("Rain radar", "“show rain radar”, “rain radar”, “show the weather”: the rain radar over a map of your area, full screen for 23 seconds, with the weather in small windows: now (temperature, feels like, rain), humidity, clouds, wind, gusts, pressure, visibility and the next three days", instant = true),
+        VoiceCommand("Weather questions", "“what’s the weather like?”, “will it rain today?”, “do I need an umbrella?”: Jarvis says the temperature, whether rain is coming and tomorrow’s forecast, and shows the same screen", instant = true),
+    ),
+    "Instant: chat mode" to listOf(
+        VoiceCommand("On and off", "“chat mode on” / “chat mode off”, “tools off” / “tools on”: with chat mode on the brain gets no tools, so a normal conversation is answered faster (also the Chat mode card on the backend page)", instant = true),
+        VoiceCommand("What still works", "The time, timers, lights, music, radio, the radar screens and the other instant commands (they never go through the brain). Web search, the camera and Home Assistant questions for the brain wait until “chat mode off”", instant = true),
     ),
 )
 
