@@ -77,6 +77,10 @@ data class MainUiState(
     val music: MusicStatus? = null,
     val brain: BrainSwitches? = null,      // Jarvis v2's Brain tab: the backend's switches
     val brainFeedback: Feedback? = null,
+    val chatMode: Boolean? = null,         // the backend's chat mode (no tools for the brain); null = no card
+    val chatFeedback: Feedback? = null,
+    val devBattery: DevBattery? = null,    // the backend's phone and watch battery tracking; null = no card
+    val devBatteryFeedback: Feedback? = null,
 )
 
 /** What the main screen can ask for; the ViewModel implements these, tests and previews pass no-ops. */
@@ -106,6 +110,8 @@ class MainActions(
     val onBrainLoad: () -> Unit = {},                              // Jarvis v2: ask the backend for its switches
     val onBrainSet: (which: String, on: Boolean) -> Unit = { _, _ -> },   // Jarvis v2: greeter | voiceprint | smartturn on or off
     val onPanel: (path: String, body: org.json.JSONObject?, done: (org.json.JSONObject?) -> Unit) -> Unit = { _, _, done -> done(null) },   // Jarvis v2's backend pages
+    val onChatMode: (on: Boolean) -> Unit = {},                    // the backend's chat mode on or off
+    val onDevBattery: (on: Boolean) -> Unit = {},                  // phone and watch battery alerts on or off
 )
 
 @Composable
@@ -141,6 +147,10 @@ fun MainScreen(vm: RobotViewModel, onChangeAddress: () -> Unit) {
         palette = vm.palette,
         brain = vm.brain,
         brainFeedback = vm.brainFeedback,
+        chatMode = vm.chatMode,
+        chatFeedback = vm.chatFeedback,
+        devBattery = vm.devBattery,
+        devBatteryFeedback = vm.devBatteryFeedback,
     )
     val actions = remember(vm) {
         MainActions(
@@ -169,6 +179,8 @@ fun MainScreen(vm: RobotViewModel, onChangeAddress: () -> Unit) {
             onBrainLoad = vm::loadBrain,
             onBrainSet = vm::setBrain,
             onPanel = vm::panel,
+            onChatMode = vm::setChatMode,
+            onDevBattery = vm::setDevBattery,
         )
     }
     // Jarvis v2 (build type "v2"): the same state and actions, the new layout (V2App.kt); the other builds keep the classic screen.
@@ -308,6 +320,8 @@ fun PhoneContent(
             if (showVoice) VoiceCommandsPanel(haOk = state.haOk, musicOn = state.music?.enabled == true)
 
             FollowCard(status, actions.onFollow, actions.onFaceMe, actions.onEyes)
+            ChatModeCard(state.chatMode, state.chatFeedback, actions.onChatMode)
+            DevBatteryCard(state.devBattery, state.devBatteryFeedback, actions.onDevBattery)
 
             PowerCard(
                 status = status,

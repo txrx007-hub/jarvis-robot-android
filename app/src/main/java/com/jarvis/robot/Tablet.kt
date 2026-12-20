@@ -267,6 +267,8 @@ private fun Overview(state: MainUiState, actions: MainActions, columns: Int) {
     Columns(columns, listOf(
         {
             FollowCard(state.status, actions.onFollow, actions.onFaceMe, actions.onEyes)
+            ChatModeCard(state.chatMode, state.chatFeedback, actions.onChatMode)
+            DevBatteryCard(state.devBattery, state.devBatteryFeedback, actions.onDevBattery)
             PowerCard(
                 status = state.status,
                 feedback = state.powerFeedback,

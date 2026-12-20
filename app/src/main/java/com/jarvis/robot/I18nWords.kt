@@ -4,7 +4,7 @@ package com.jarvis.robot
 // The Dutch word list of the app: what is shown for an English text when the language is Dutch (see I18n.kt).
 object I18nNl {
     val words: Map<String, String> by lazy {
-        HashMap<String, String>(1932).apply {
+        HashMap<String, String>(1988).apply {
             putAll(chunk0())
             putAll(chunk1())
             putAll(chunk2())
@@ -134,6 +134,10 @@ object I18nNl {
         "Backups in the last 24 h" to "Reserves in de laatste 24 uur",
         "Backward" to "Achteruit",
         "Battery" to "Batterij",
+        "Battery alerts" to "Batterijmeldingen",
+        "Battery alerts off" to "Batterijmeldingen uit",
+        "Battery alerts on" to "Batterijmeldingen aan",
+        "Battery alerts: Jarvis says when your Galaxy Watch or Fold is almost empty (read from Home Assistant). Saved on the backend; also by voice: “battery alerts on” / “battery alerts off”" to "Batterijmeldingen: Jarvis zegt het als je Galaxy Watch of Fold bijna leeg is (gelezen uit Home Assistant). Opgeslagen op de backend; ook met je stem: “batterijmeldingen aan” / “batterijmeldingen uit”",
         "Blinds" to "Jaloezieën",
         "Blinds and curtains" to "JaloezieÃ«n en gordijnen",
         "Blueberry" to "Blauwe bes",
@@ -154,17 +158,21 @@ object I18nNl {
         "Camera detected" to "Camera gevonden",
         "Camera shutter sound" to "Sluitergeluid camera",
         "Cancel" to "Annuleren",
+    )
+
+    private fun chunk2(): Map<String, String> = mapOf(
         "Cerebras Â· brain" to "Cerebras Â· brein",
         "Change address" to "Adres wijzigen",
         "Change it" to "Wijzigen",
         "Change network" to "Netwerk wijzigen",
-    )
-
-    private fun chunk2(): Map<String, String> = mapOf(
         "Change robot or address" to "Andere robot of ander adres",
         "Change the voice server" to "De spraakserver wijzigen",
         "Changes apply and save right away. On your home network only." to "Wijzigingen worden direct toegepast en opgeslagen. Alleen op je thuisnetwerk.",
         "Changes save on the robot at once." to "Wijzigingen worden meteen op de robot opgeslagen.",
+        "Chat mode" to "Praatmodus",
+        "Chat mode off: all tools are back" to "Praatmodus uit: alle tools zijn terug",
+        "Chat mode on: Jarvis talks without tools" to "Praatmodus aan: Jarvis praat zonder tools",
+        "Chat mode: the brain gets no tools, so it can only talk. Saved on the backend; also by voice: “chat mode on” / “chat mode off”" to "Praatmodus: het brein krijgt geen tools, dus het kan alleen praten. Opgeslagen op de backend; ook met je stem: “praatmodus aan” / “praatmodus uit”",
         "Check Groq limits now" to "Groq-limieten nu controleren",
         "Check Groq's limits now" to "Limieten van Groq nu controleren",
         "Check Groq's live numbers now. This costs 1 of the 1,000 free requests a day." to "Controleer de live cijfers van Groq. Dit kost 1 van de 1.000 gratis verzoeken per dag.",
@@ -176,6 +184,7 @@ object I18nNl {
         "Chip" to "Chip",
         "Chip temperature" to "Chiptemperatuur",
         "Classic" to "Klassiek",
+        "Claude usage screen" to "Claude-verbruikscherm",
         "Claude Â· brain (paid)" to "Claude Â· brein (betaald)",
         "Clear" to "Wissen",
         "Clock / screensaver" to "Klok / schermbeveiliging",
@@ -192,18 +201,20 @@ object I18nNl {
         "Connecting to its server" to "Verbindt met zijn server",
         "Connecting…" to "Verbinden…",
         "Console" to "Console",
+    )
+
+    private fun chunk3(): Map<String, String> = mapOf(
         "Control" to "Bediening",
         "Conversations" to "Gesprekken",
         "Could not change it" to "Kon het niet wijzigen",
         "Could not load settings." to "Kon de instellingen niet laden.",
         "Could not reach Jarvis" to "Kan Jarvis niet bereiken",
         "Could not reach the backend. It is asked again in a moment." to "De backend is niet bereikt. Hij wordt zo opnieuw gevraagd.",
+        "Could not reach the backend: battery alerts not changed" to "Kan de backend niet bereiken: batterijmeldingen niet gewijzigd",
+        "Could not reach the backend: chat mode not changed" to "Kan de backend niet bereiken: praatmodus niet gewijzigd",
         "Could not read the settings." to "De instellingen konden niet worden gelezen.",
         "Could not reset the settings." to "Kon de instellingen niet terugzetten.",
         "Could not restart the voice server." to "De spraakserver kon niet herstarten.",
-    )
-
-    private fun chunk3(): Map<String, String> = mapOf(
         "Could not save" to "Opslaan lukte niet",
         "Could not start it." to "Kon niet starten.",
         "Counts what goes through Jarvis. Tavily and Groq also show their own live numbers, which include everything on those keys." to "Telt wat via Jarvis loopt. Tavily en Groq tonen ook hun eigen live cijfers, inclusief alles wat op die sleutels gebeurt.",
@@ -233,6 +244,9 @@ object I18nNl {
         "Drive, turn, stop" to "Rijden, draaien, stoppen",
         "Driving" to "Rijdt",
         "Dry wit" to "Droog",
+    )
+
+    private fun chunk4(): Map<String, String> = mapOf(
         "Ears, speech detector, smart turn" to "Oren, spraakdetector, smart turn",
         "English" to "English",
         "Enrol (6 sentences)" to "Inschrijven (6 zinnen)",
@@ -244,9 +258,6 @@ object I18nNl {
         "Every setting goes back to its default. This cannot be undone." to "Elke instelling gaat terug naar de standaardwaarde. Dit kan niet ongedaan worden gemaakt.",
         "Everything Jarvis noted about the people it talks to is deleted. It starts again with the next conversation." to "Alles wat Jarvis noteerde over de mensen met wie hij praat wordt gewist. Hij begint opnieuw bij het volgende gesprek.",
         "Everything you can say to Jarvis" to "Alles wat je tegen Jarvis kunt zeggen",
-    )
-
-    private fun chunk4(): Map<String, String> = mapOf(
         "Explore" to "Verkennen",
         "Eye colour" to "Oogkleur",
         "Eyes follow me" to "Ogen volgen mij",
@@ -276,6 +287,9 @@ object I18nNl {
         "Follow mode: while Jarvis is idle it keeps turning towards your face. It needs your own voice server and your face in front of the camera, and it is always off again after a restart" to "Volgmodus: zolang Jarvis niets doet blijft hij naar je gezicht draaien. Hij heeft je eigen spraakserver nodig en je gezicht voor de camera, en staat na een herstart altijd weer uit",
         "Follow the device" to "Volg het apparaat",
         "Follow: time between looks" to "Volgen: tijd tussen twee blikken",
+    )
+
+    private fun chunk5(): Map<String, String> = mapOf(
         "Forget" to "Vergeten",
         "Forget the notes?" to "De notities vergeten?",
         "Forget these notes" to "Deze notities vergeten",
@@ -287,9 +301,6 @@ object I18nNl {
         "Found a Jarvis here Â· tap to connect" to "Hier een Jarvis gevonden Â· tik om te verbinden",
         "Found a Jarvis here — tap to use it" to "Hier een Jarvis gevonden — tik om te gebruiken",
         "Free PSRAM" to "Vrije PSRAM",
-    )
-
-    private fun chunk5(): Map<String, String> = mapOf(
         "Gemini Â· brain and camera" to "Gemini Â· brein en camera",
         "Getting full" to "Raakt vol",
         "Go back to the xiaozhi.me cloud server" to "Ga terug naar de xiaozhi.me-cloudserver",
@@ -319,7 +330,11 @@ object I18nNl {
         "Higher if photos come out dark, lower if bright spots wash out." to "Hoger als fotoâ€™s te donker zijn, lager als lichte plekken overbelicht raken.",
         "Hold to drive" to "Ingedrukt houden om te rijden",
         "Home" to "Start",
+    )
+
+    private fun chunk6(): Map<String, String> = mapOf(
         "Home Assistant" to "Home Assistant",
+        "Home Assistant does not answer." to "Home Assistant geeft geen antwoord.",
         "Home Assistant, songs, radio" to "Home Assistant, nummers, radio",
         "Home and music" to "Huis en muziek",
         "Home: lights and switches" to "Thuis: lampen en schakelaars",
@@ -330,9 +345,6 @@ object I18nNl {
         "Hours" to "Uren",
         "House" to "Huis",
         "How Jarvis sounds" to "Hoe Jarvis klinkt",
-    )
-
-    private fun chunk6(): Map<String, String> = mapOf(
         "How Jarvis sounds. It applies at once." to "Hoe Jarvis klinkt. Het gaat meteen in.",
         "How it sounds, what it remembers" to "Hoe hij klinkt, wat hij onthoudt",
         "How much of its power the wheels get while you drive with the joystick. 100% is full power. It only changes this remote control; the robot's own motor settings stay as they are" to "Hoeveel van zijn kracht de wielen krijgen terwijl je met de joystick rijdt. 100% is volle kracht. Het verandert alleen deze afstandsbediening; de eigen motorinstellingen van de robot blijven zoals ze zijn",
@@ -340,6 +352,7 @@ object I18nNl {
         "Idle" to "Inactief",
         "Idle - Spotify tracking" to "Inactief - Spotify volgen",
         "Idle clock after" to "Klok bij inactiviteit na",
+        "Idle clock face" to "Klokweergave bij rust",
         "In Dutch too" to "Ook in het Nederlands",
         "In use" to "In gebruik",
         "Instant commands" to "Directe commandoâ€™s",
@@ -360,6 +373,9 @@ object I18nNl {
         "Jarvis answers the way it always does." to "Jarvis antwoordt zoals altijd.",
         "Jarvis greets the people it knows by name" to "Jarvis begroet de mensen die hij kent bij naam",
         "Jarvis has not said which voice server it uses yet." to "Jarvis heeft nog niet gezegd welke spraakserver hij gebruikt.",
+    )
+
+    private fun chunk7(): Map<String, String> = mapOf(
         "Jarvis is napping: wake it first" to "Jarvis doet een dutje: maak hem eerst wakker",
         "Jarvis is not reachable" to "Jarvis is niet bereikbaar",
         "Jarvis says good morning when it sees you" to "Jarvis zegt goedemorgen als hij je ziet",
@@ -373,9 +389,6 @@ object I18nNl {
         "Keyboard arrows work too." to "De pijltjestoetsen op het toetsenbord werken ook.",
         "Keys and logs" to "Sleutels en logboek",
         "Known" to "Bekend",
-    )
-
-    private fun chunk7(): Map<String, String> = mapOf(
         "Lamps" to "Lampen",
         "Language" to "Taal",
         "Largest free block" to "Grootste vrije blok",
@@ -403,6 +416,9 @@ object I18nNl {
         "Listening" to "Luisteren",
         "Live" to "Live",
         "Live view" to "Live beeld",
+    )
+
+    private fun chunk8(): Map<String, String> = mapOf(
         "Live view from Jarvis's camera" to "Live beeld van Jarvis’ camera",
         "Live view from the robot's camera" to "Live beeld van de camera van de robot",
         "Live view is off" to "Live beeld staat uit",
@@ -416,9 +432,6 @@ object I18nNl {
         "Look" to "Weergave",
         "Look around" to "Rondkijken",
         "Look at me" to "Kijk naar mij",
-    )
-
-    private fun chunk8(): Map<String, String> = mapOf(
         "Look at the robot and keep still." to "Kijk naar de robot en blijf stil staan.",
         "Look at you once: takes a picture, finds your face and turns in up to three short steps" to "Kijkt één keer naar je: neemt een foto, vindt je gezicht en draait in maximaal drie korte stappen",
         "Looking for your face." to "Zoekt je gezicht.",
@@ -446,6 +459,9 @@ object I18nNl {
         "Music" to "Muziek",
         "Music and radio" to "Muziek en radio",
         "Music folder" to "Muziekmap",
+    )
+
+    private fun chunk9(): Map<String, String> = mapOf(
         "Music mode" to "Muziekmodus",
         "Music screen picture" to "Afbeelding muziekscherm",
         "Music: radio and podcasts" to "Muziek: radio en podcasts",
@@ -459,9 +475,6 @@ object I18nNl {
         "Name" to "Naam",
         "Nap" to "Dutje",
         "Nap = light standby: the screen goes off, Wi-Fi and the wake word stay on" to "Dutje = lichte stand-by: het scherm gaat uit, wifi en het wekwoord blijven aan",
-    )
-
-    private fun chunk9(): Map<String, String> = mapOf(
         "Napping" to "Dutje",
         "Napping." to "Dutje.",
         "Nederlands" to "Nederlands",
@@ -477,6 +490,7 @@ object I18nNl {
         "No readings yet. The panel looks at the robot once a minute while it runs." to "Nog geen metingen. Het paneel kijkt Ã©Ã©n keer per minuut naar de robot zolang het draait.",
         "No spoken turns recorded in this period yet. Each time you talk to Jarvis, the time from the end of your sentence to the first sound shows up here." to "In deze periode zijn nog geen gesproken beurten vastgelegd. Elke keer dat je met Jarvis praat, verschijnt hier de tijd van het einde van je zin tot het eerste geluid.",
         "No spoken turns yet in this time." to "Nog geen gesproken beurten in deze periode.",
+        "No watch or Fold in Home Assistant yet: install the Home Assistant app on the phone and its Wear OS app on the watch." to "Nog geen horloge of Fold in Home Assistant: installeer de Home Assistant-app op de telefoon en de Wear OS-app op het horloge.",
         "Nobody enrolled yet" to "Nog niemand ingeschreven",
         "Nobody is enrolled yet: add people on the Faces page." to "Nog niemand is ingeschreven: voeg mensen toe op de pagina Gezichten.",
         "Nobody yet." to "Nog niemand.",
@@ -488,6 +502,9 @@ object I18nNl {
         "Not on this backend" to "Niet op deze backend",
         "Not reachable" to "Niet bereikbaar",
         "Not saved." to "Niet opgeslagen.",
+    )
+
+    private fun chunk10(): Map<String, String> = mapOf(
         "Not seen yet" to "Nog niet gezien",
         "Not set up" to "Niet ingesteld",
         "Not set up: events are only written to the list below." to "Niet ingesteld: gebeurtenissen komen alleen in de lijst hieronder.",
@@ -502,9 +519,6 @@ object I18nNl {
         "Notifying" to "Melden",
         "Now" to "Nu",
         "Now = switched straight away Â· Ask = only after you say yes Â· No = refused. Locks and alarms are always refused; that can only be changed in the panel." to "Nu = meteen geschakeld Â· Vraag = pas nadat je ja zegt Â· Nee = geweigerd. Sloten en alarmen worden altijd geweigerd; dat kun je alleen in het paneel wijzigen.",
-    )
-
-    private fun chunk10(): Map<String, String> = mapOf(
         "Off" to "Uit",
         "Off · turns to your face" to "Uit · draait naar je gezicht",
         "Off Â· switched in the panel" to "Uit Â· wordt in het paneel geschakeld",
@@ -514,6 +528,8 @@ object I18nNl {
         "On and off" to "Aan en uit",
         "On · keeps turning to you" to "Aan · blijft naar je draaien",
         "On Â· switched in the panel (it restarts the voice server)" to "Aan Â· wordt in het paneel geschakeld (dat herstart de spraakserver)",
+        "On: Jarvis only talks, without tools (no web search, camera, Home Assistant or robot settings through the brain), so answers come faster and use about half the tokens. The time, lights, music, radio, the plane radar and the weather screen by voice still work. Off: normal, with all tools." to "Aan: Jarvis praat alleen, zonder tools (niet zoeken op internet, geen camera, Home Assistant of robotinstellingen via het brein), dus antwoorden komen sneller en kosten ongeveer de helft van de tokens. De tijd, lampen, muziek, radio, de vliegtuigradar en het weerscherm met je stem werken nog steeds. Uit: normaal, met alle tools.",
+        "On: when your Galaxy Watch or Fold is almost empty and not charging, Jarvis says so once (not at night). Off: no tracking, no alerts." to "Aan: is je Galaxy Watch of Fold bijna leeg en laadt hij niet, dan zegt Jarvis dat één keer (niet 's nachts). Uit: niets volgen, geen meldingen.",
         "Once per" to "Eens per",
         "One stock" to "Eén aandeel",
         "Online" to "Online",
@@ -529,6 +545,9 @@ object I18nNl {
         "Open the panel" to "Open het paneel",
         "Original: any server" to "Origineel: elke server",
         "Other" to "Overig",
+    )
+
+    private fun chunk11(): Map<String, String> = mapOf(
         "Other time" to "Andere tijd",
         "Overview" to "Overzicht",
         "Own server" to "Eigen server",
@@ -542,12 +561,10 @@ object I18nNl {
         "Peach" to "Perzik",
         "People it knows" to "Mensen die hij kent",
         "Phone alerts" to "Telefoonmeldingen",
+        "Phone and watch battery" to "Telefoon- en horlogebatterij",
         "Photo" to "Foto",
         "Photo from Jarvis's camera" to "Foto van Jarvis’ camera",
         "Photo from Jarvis's camera, full screen" to "Foto van Jarvis’ camera, volledig scherm",
-    )
-
-    private fun chunk11(): Map<String, String> = mapOf(
         "Photo from the robot's camera" to "Foto van de camera van de robot",
         "Picture of the day" to "Foto van de dag",
         "Ping" to "Ping",
@@ -571,6 +588,9 @@ object I18nNl {
         "Rain radar" to "Regenradar",
         "Read" to "Voorlezen",
         "Read current tuning" to "Huidige afstelling uitlezen",
+    )
+
+    private fun chunk12(): Map<String, String> = mapOf(
         "Read it" to "Uitlezen",
         "Ready to listen" to "Klaar om te luisteren",
         "Recent matches" to "Recente overeenkomsten",
@@ -588,9 +608,6 @@ object I18nNl {
         "Reset every setting to its default? This cannot be undone." to "Elke instelling terugzetten naar de standaardwaarde? Dit kan niet ongedaan worden gemaakt.",
         "Reset robot settings…" to "Robotinstellingen terugzetten…",
         "Restart" to "Herstarten",
-    )
-
-    private fun chunk12(): Map<String, String> = mapOf(
         "Restart server" to "Server herstarten",
         "Restart the voice server" to "De spraakserver herstarten",
         "Restart the voice server?" to "De spraakserver herstarten?",
@@ -614,6 +631,9 @@ object I18nNl {
         "STOP" to "STOP",
         "Save" to "Opslaan",
         "Save (restarts the voice server)" to "Opslaan (herstart de spraakserver)",
+    )
+
+    private fun chunk13(): Map<String, String> = mapOf(
         "Save and restart Jarvis" to "Opslaan en Jarvis herstarten",
         "Save and restart the voice server" to "Opslaan en de spraakserver herstarten",
         "Save and restart?" to "Opslaan en herstarten?",
@@ -631,9 +651,6 @@ object I18nNl {
         "Scanningâ€¦" to "Scannenâ€¦",
         "Scenes" to "ScÃ¨nes",
         "Scenes and scripts" to "Scènes en scripts",
-    )
-
-    private fun chunk13(): Map<String, String> = mapOf(
         "Screen" to "Scherm",
         "Screen and quiet hours" to "Scherm en stille uren",
         "Scripts" to "Scripts",
@@ -657,6 +674,9 @@ object I18nNl {
         "Shuffle" to "Shuffle",
         "Sleep" to "Slapen",
         "Sleep for" to "Slaap gedurende",
+    )
+
+    private fun chunk14(): Map<String, String> = mapOf(
         "Sleep until the button" to "Slapen tot de knop",
         "Sleep…" to "Slapen…",
         "Smart turn" to "Smart turn",
@@ -674,9 +694,6 @@ object I18nNl {
         "Spin right" to "Rechts draaien",
         "Spotify: remote control" to "Spotify: afstandsbediening",
         "Start" to "Start",
-    )
-
-    private fun chunk14(): Map<String, String> = mapOf(
         "Start live view" to "Live beeld starten",
         "Starting" to "Opstarten",
         "Starting the voice serverâ€¦" to "De spraakserver startâ€¦",
@@ -700,6 +717,9 @@ object I18nNl {
         "System" to "Systeem",
         "TVs and speakers" to "Tvâ€™s en speakers",
         "Take 6 pictures" to "Maak 6 fotoâ€™s",
+    )
+
+    private fun chunk15(): Map<String, String> = mapOf(
         "Take a photo" to "Maak een foto",
         "Take a picture" to "Maak een foto",
         "Take another" to "Maak er nog een",
@@ -717,9 +737,6 @@ object I18nNl {
         "Test connection" to "Verbinding testen",
         "Test the connection" to "Verbinding testen",
         "Testing audio" to "Audio testen",
-    )
-
-    private fun chunk15(): Map<String, String> = mapOf(
         "Testingâ€¦" to "Testenâ€¦",
         "The Advanced page (the backend control panel) is there when Jarvis talks to your own server." to "De pagina Geavanceerd (het bedieningspaneel van de backend) is er zodra Jarvis met je eigen server praat.",
         "The Jarvis backend page shows here" to "De Jarvis-backendpagina verschijnt hier",
@@ -743,6 +760,9 @@ object I18nNl {
         "The voice server restarts to apply this (about 10 seconds). Jarvis reconnects by itself." to "De spraakserver herstart om dit toe te passen (ongeveer 10 seconden). Jarvis verbindt vanzelf opnieuw.",
         "The voice server restarts to use the new rules. That takes about 10 seconds; the robot reconnects by itself." to "De spraakserver herstart om de nieuwe regels te gebruiken. Dat duurt ongeveer 10 seconden; de robot verbindt zelf weer.",
         "Theme" to "Thema",
+    )
+
+    private fun chunk16(): Map<String, String> = mapOf(
         "Thinking" to "Denken",
         "This app" to "Deze app",
         "This phone isn't on a WiFi network." to "Deze telefoon zit niet op een wifi-netwerk.",
@@ -760,9 +780,6 @@ object I18nNl {
         "Try “timer” or “dance”" to "Probeer “timer” of “dans”",
         "Try: â€œJarvis, turn off the kitchen light.â€" to "Probeer: â€œJarvis, turn off the kitchen light.â€",
         "Turn" to "Draaien",
-    )
-
-    private fun chunk16(): Map<String, String> = mapOf(
         "Turn duration (90°)" to "Draaitijd (90°)",
         "Turn left" to "Links draaien",
         "Turn right" to "Rechts draaien",
@@ -786,6 +803,9 @@ object I18nNl {
         "Vacuum robot" to "Stofzuigrobot",
         "Visualizer" to "Visualizer",
         "Voice commands" to "Spraakopdrachten",
+    )
+
+    private fun chunk17(): Map<String, String> = mapOf(
         "Voice control of the house" to "Spraakbesturing van het huis",
         "Voice recognition" to "Stemherkenning",
         "Voice server" to "Spraakserver",
@@ -803,9 +823,6 @@ object I18nNl {
         "Watchdog and phone alerts" to "Bewaking en telefoonmeldingen",
         "Watchdog is off" to "Waakhond staat uit",
         "Watchdog is on" to "Waakhond staat aan",
-    )
-
-    private fun chunk17(): Map<String, String> = mapOf(
         "Weather" to "Weer",
         "Weather city" to "Plaats voor het weer",
         "Weather questions" to "Weervragen",
@@ -829,6 +846,9 @@ object I18nNl {
         "Wi-Fi signal" to "Wifi-signaal",
         "Wi-Fi weakest, dBm" to "Wifi zwakst, dBm",
         "Wi-Fi, average" to "Wifi, gemiddeld",
+    )
+
+    private fun chunk18(): Map<String, String> = mapOf(
         "WiFi" to "Wifi",
         "Wifi setup" to "Wifi-installatie",
         "Within 3 minutes, about the nearest plane: “how fast is it flying?”, “how high is it?”, “where is it going?”, “which way is it flying?”" to "Binnen 3 minuten, over het dichtstbijzijnde vliegtuig: “how fast is it flying?”, “how high is it?”, “hoe snel vliegt hij?”, “hoe hoog vliegt hij?”, “waar gaat hij naartoe?”, “welke kant vliegt hij op?”",
@@ -845,19 +865,19 @@ object I18nNl {
         "asleep, napping off Wi-Fi, or out of range" to "slaapt, dutje zonder wifi, of buiten bereik",
         "average" to "gemiddeld",
         "away" to "weg",
+        "base" to "basis",
         "below 20 KB is trouble" to "onder 20 KB is problematisch",
-    )
-
-    private fun chunk18(): Map<String, String> = mapOf(
         "brain" to "brein",
         "camera" to "camera",
         "camera exposure target: raise it if photos come out dark, lower it if bright spots wash out (0 = sensor default)" to "belichtingsdoel van de camera: verhoog het als foto’s te donker zijn, verlaag het als heldere plekken uitvloeien (0 = standaard van de sensor)",
         "cannot take the picture now" to "kan de foto nu niet maken",
         "caps all movement, in percent" to "begrenst alle beweging, in procenten",
+        "cards" to "kaarten",
         "changed in the panel under Face finding" to "aan te passen in het paneel onder Gezichten vinden",
         "chat" to "chat",
         "chat mode" to "praatmodus",
         "chip, hottest" to "chip, heetst",
+        "city" to "stad",
         "city for the weather line on the idle clock" to "plaats voor de weerregel op de inactiviteitsklok",
         "city for the weather, for example Amsterdam, or off" to "plaats voor het weer, bijvoorbeeld Amsterdam, of uit",
         "click sound when taking a photo" to "klikgeluid bij het maken van een foto",
@@ -869,6 +889,9 @@ object I18nNl {
         "daily cap reached" to "dagmaximum bereikt",
         "days" to "dagen",
         "disk free" to "schijf vrij",
+    )
+
+    private fun chunk19(): Map<String, String> = mapOf(
         "e.g. Amsterdam (leave empty for off)" to "bijv. Amsterdam (leeg laten = uit)",
         "explore and briefing" to "verkennen en briefing",
         "face samples" to "gezichtsvoorbeelden",
@@ -876,10 +899,12 @@ object I18nNl {
         "false wake-ups" to "valse wekkingen",
         "false wakes: woke but heard nothing" to "valse wekkingen: wakker maar niets gehoord",
         "fine" to "prima",
+        "flip" to "flip",
         "follow mode on" to "volgmodus aan",
         "free" to "vrij",
         "free RAM" to "vrij RAM",
         "free on this drive" to "vrij op deze schijf",
+        "gauge" to "wijzer",
         "gave up" to "gaf het op",
         "hearing" to "horen",
         "hearing you" to "horen",
@@ -889,9 +914,6 @@ object I18nNl {
         "hrs" to "uur",
         "in your home" to "in je huis",
         "instant" to "direct",
-    )
-
-    private fun chunk19(): Map<String, String> = mapOf(
         "just now" to "zojuist",
         "just talked to Jarvis" to "net met Jarvis gepraat",
         "last 24 h" to "laatste 24 u",
@@ -904,11 +926,15 @@ object I18nNl {
         "median of" to "mediaan van",
         "memory in use" to "geheugen in gebruik",
         "memory low point" to "geheugen laagste punt",
+        "meter" to "meter",
         "mic clipping" to "microfoon clipt",
         "microphone muted" to "microfoon uit",
         "milliseconds for a 90 degree turn at speed 60" to "milliseconden voor een draai van 90 graden bij snelheid 60",
         "minutes of idle before the clock shows" to "minuten inactiviteit voordat de klok verschijnt",
         "moods" to "stemmingen",
+    )
+
+    private fun chunk20(): Map<String, String> = mapOf(
         "more than one face in this picture" to "meer dan een gezicht in deze foto",
         "music" to "muziek",
         "music icon 1" to "muziekicoon 1",
@@ -932,9 +958,6 @@ object I18nNl {
         "not set" to "niet ingesteld",
         "not sure it is you" to "niet zeker dat jij het bent",
         "notes and macros" to "notities en macro’s",
-    )
-
-    private fun chunk20(): Map<String, String> = mapOf(
         "now" to "nu",
         "of" to "van",
         "of the free" to "van de gratis",
@@ -944,6 +967,7 @@ object I18nNl {
         "on USB" to "op usb",
         "on battery" to "op batterij",
         "own voice server" to "eigen spraakserver",
+        "panel" to "paneel",
         "per check" to "per controle",
         "pictures to" to "fotoâ€™s aan",
         "ping to the PC" to "ping naar de pc",
@@ -951,6 +975,9 @@ object I18nNl {
         "quiet hours" to "stille uren",
         "rain radar and weather" to "regenradar en weer",
         "ramp-up time that limits current spikes" to "oploptijd die stroompieken beperkt",
+    )
+
+    private fun chunk21(): Map<String, String> = mapOf(
         "reason not reported" to "reden niet gemeld",
         "requests in 24 h" to "verzoeken in 24 u",
         "requests this minute" to "verzoeken deze minuut",
@@ -975,9 +1002,6 @@ object I18nNl {
         "since" to "sinds",
         "slowest 10%" to "langzaamste 10%",
         "software microphone gain in dB" to "softwarematige microfoonversterking in dB",
-    )
-
-    private fun chunk21(): Map<String, String> = mapOf(
         "somebody else" to "iemand anders",
         "sound and screen" to "geluid en scherm",
         "station cover" to "stationslogo",
@@ -987,11 +1011,16 @@ object I18nNl {
         "swaps the left and right motors" to "wisselt de linker- en rechtermotor om",
         "the camera is busy with another picture" to "de camera is bezig met een andere foto",
         "the face is not clear enough" to "het gezicht is niet duidelijk genoeg",
+        "the idle clock's look: base = the big clock, weather = a weather-station clock with the city, the weather, seconds, temperature and humidity (needs a weather city), flip = flip-card digits with the date and seconds, city = big flip cards between a green city skyline with wind turbines" to "hoe de klok bij rust eruitziet: basis = de grote klok, weer = een weerstationklok met de plaats, het weer, seconden, temperatuur en luchtvochtigheid (heeft een plaats voor het weer nodig), flip = flipkaartcijfers met de datum en seconden, stad = grote flipkaarten tussen een groene stadssilhouet met windmolens",
+        "the look of the Claude usage screen (\"Claude usage on\"): cards = two cards with bars, gauge = a round meter for the 5-hour limit, meter = compact with a warning box, panel = like Claude's own usage page, tokens = tokens today, this week and month, the API value and a bar per day" to "hoe het Claude-verbruikscherm eruitziet (\"Claude-verbruik aan\"): kaarten = twee kaarten met balken, wijzer = een ronde meter voor de 5-uurslimiet, meter = compact met een waarschuwingsvak, paneel = zoals Claudes eigen verbruikspagina, tokens = tokens vandaag, deze week en maand, de API-waarde en een balk per dag",
         "the picture could not be read" to "de foto kon niet worden gelezen",
         "the picture that replaces the eyes while music plays" to "de afbeelding die de ogen vervangt terwijl er muziek speelt",
         "the picture that replaces the eyes while music plays: music icon 1, 2, 3 or 4" to "de afbeelding die de ogen vervangt terwijl er muziek speelt: muziekicoon 1, 2, 3 of 4",
         "the robot gave no picture" to "de robot gaf geen foto",
         "things in your home" to "dingen in je huis",
+    )
+
+    private fun chunk22(): Map<String, String> = mapOf(
         "thinking" to "denken",
         "thinking, first word" to "denken, eerste woord",
         "this PC: processor" to "deze pc: processor",
@@ -1001,6 +1030,7 @@ object I18nNl {
         "timed out applying the setting" to "de instelling toepassen duurde te lang",
         "timeout" to "time-out",
         "today" to "vandaag",
+        "tokens" to "tokens",
         "tokens in the last 24 h" to "tokens in de laatste 24 u",
         "tokens this minute" to "tokens deze minuut",
         "tokens today" to "tokens vandaag",
@@ -1017,10 +1047,8 @@ object I18nNl {
         "wake word threshold, lower wakes more easily" to "drempel voor het wekwoord, lager wekt sneller",
         "wake-ups" to "wekkingen",
         "wake-ups (wake word heard)" to "wekkingen (wekwoord gehoord)",
+        "weather" to "weer",
         "what the screen shows while Jarvis speaks" to "wat het scherm toont terwijl Jarvis praat",
-    )
-
-    private fun chunk22(): Map<String, String> = mapOf(
         "what the screen shows while Jarvis speaks: off, winamp, rainbow, scope, radial, vu, mouth or orb" to "wat het scherm toont terwijl Jarvis praat: off, winamp, rainbow, scope, radial, vu, mouth of orb",
         "wheel balance: raise it if Jarvis drifts left, lower it if it drifts right" to "wielbalans: verhoog de waarde als Jarvis naar links afdrijft, verlaag hem als hij naar rechts afdrijft",
         "worst" to "slechtst",
@@ -1033,6 +1061,9 @@ object I18nNl {
         "“chat mode on” / “chat mode off”, “tools off” / “tools on”: with chat mode on the brain gets no tools, so a normal conversation is answered faster (also the Chat mode card on the backend page)" to "“chat mode on” / “chat mode off”, “praatmodus aan” / “praatmodus uit”, “tools uit” / “tools aan”: met de praatmodus aan krijgt het brein geen tools, dus een gewoon gesprek wordt sneller beantwoord (ook de kaart Chat mode op de backendpagina)",
         "“close the blinds” (asks for a yes first)" to "“close the blinds” (vraagt eerst om een ja)",
         "“come here” / “kom hier”: one second straight ahead at full power" to "“come here” / “kom hier”: één seconde rechtdoor op volle kracht",
+    )
+
+    private fun chunk23(): Map<String, String> = mapOf(
         "“dance”" to "“dance”",
         "“dark mode”, “light mode”" to "“dark mode”, “light mode”",
         "“dim the game room to 40”, “zet de lamp op 30 procent”" to "“dim the game room to 40”, “zet de lamp op 30 procent”",
@@ -1061,9 +1092,6 @@ object I18nNl {
         "“pause Spotify”, “resume Spotify”, “play Spotify”" to "“pause Spotify”, “resume Spotify”, “play Spotify”",
         "“plane alerts on” / “plane alerts off”: Jarvis says “Look up: a KLM Boeing 737 is flying past…” when a plane flies over close and low (not at night and not too often: the distance, the height and the pause between alerts are set in data/.planes.json on the backend)" to "“plane alerts on” / “plane alerts off”, “vliegtuigmeldingen aan” / “vliegtuigmeldingen uit”: Jarvis zegt “Kijk, daar vliegt een KLM Boeing 737…” als er een vliegtuig dichtbij en laag overvliegt (niet ’s nachts en niet te vaak: de afstand, de hoogte en de pauze tussen meldingen staan in data/.planes.json op de backend)",
         "“play Bohemian Rhapsody on Spotify”, “play Queen on Spotify” (a song or an artist), “play the album A Night at the Opera on Spotify”, “play my Chill Vibes playlist on Spotify”" to "“play Bohemian Rhapsody on Spotify”, “speel Queen op Spotify” (een nummer of een artiest), “play the album A Night at the Opera on Spotify”, “play my Chill Vibes playlist on Spotify”",
-    )
-
-    private fun chunk23(): Map<String, String> = mapOf(
         "“play Radio 538”, “play jazz radio”, “put on NPO Radio 2”, “speel Q-music” (plays until you stop it)" to "“play Radio 538”, “play jazz radio”, “put on NPO Radio 2”, “speel Q-music” (speelt tot je stopt)",
         "“play something random”, “play a song by Queen”, “play Bohemian Rhapsody”, “speel een nummer van Abba” (30 seconds of the song)" to "“play something random”, “play a song by Queen”, “play Bohemian Rhapsody”, “speel een nummer van Abba” (30 seconden van het nummer)",
         "“play the latest episode of <a podcast from your list>”, “play podcast <name>” (the shows you list in music/radio.yaml on the backend)" to "“play the latest episode of <a podcast from your list>”, “play podcast <name>” (de programma’s die je opsomt in music/radio.yaml op de backend)",
@@ -1076,6 +1104,9 @@ object I18nNl {
         "“show ASML”, “how is Nvidia doing”, “AMD stock”, “show Brent oil”: the price, today's change and a 5-day chart (any name Yahoo Finance knows, for example “show Adyen”)" to "“show ASML”, “how is Nvidia doing”, “AMD stock”, “show Brent oil”, “hoe staat asml ervoor”: de koers, de verandering van vandaag en een grafiek van 5 dagen (elke naam die Yahoo Finance kent, bijvoorbeeld “show Adyen”)",
         "“show me a QR code for your backend” / “…for your server” (needs your own server)" to "“show me a QR code for your backend” / “…for your server” (heeft je eigen server nodig)",
         "“show me a QR code for your settings page” (Jarvis shows a code that opens the settings page)" to "“show me a QR code for your settings page” (Jarvis toont een code die de instellingenpagina opent)",
+    )
+
+    private fun chunk24(): Map<String, String> = mapOf(
         "“show me a QR code for your settings page” (Jarvis shows a code that opens this page)" to "“show me a QR code for your settings page” (Jarvis toont een code die deze pagina opent)",
         "“show me your QR codes” / “how do I open your pages?” (one after the other, about a minute)" to "“show me your QR codes” / “how do I open your pages?” (na elkaar, ongeveer een minuut)",
         "“show rain radar”, “rain radar”, “show the weather”: the rain radar over a map of your area, full screen for 23 seconds, with the weather in small windows: now (temperature, feels like, rain), humidity, clouds, wind, gusts, pressure, visibility and the next three days" to "“show rain radar”, “laat regen radar zien”, “buienradar”, “toon het weer”: de regenradar over een kaart van je omgeving, 23 seconden over het hele scherm, met het weer in kleine vensters: nu (temperatuur, gevoelstemperatuur, regen), luchtvochtigheid, bewolking, wind, windstoten, luchtdruk, zicht en de komende drie dagen",
@@ -1104,9 +1135,6 @@ object I18nNl {
         "“what is on the shopping list?”, “wat staat er op de boodschappenlijst?”" to "“what is on the shopping list?”, “wat staat er op de boodschappenlijst?”",
         "“what is playing on Spotify”" to "“what is playing on Spotify”",
         "“what is your volume?”, “what is your max volume?”" to "“what is your volume?”, “what is your max volume?”",
-    )
-
-    private fun chunk24(): Map<String, String> = mapOf(
         "“what planes are overhead?”, “which planes are flying nearby?”, “show me the radar”, “plane radar”: Jarvis says how many planes are around and which one is nearest (airline, type, where from and where to), shows a radar of them for 20 seconds, then a live map with a turning green sweep for 15 seconds" to "“what planes are overhead?”, “show me the radar”, “welke vliegtuigen vliegen er boven ons?”, “toon de radar”, “vliegtuigradar”: Jarvis zegt hoeveel vliegtuigen er rondvliegen en welke het dichtstbij is (maatschappij, type, van waar naar waar), toont 20 seconden een radar met de vliegtuigen en daarna 15 seconden een live kaart met een draaiende groene radarlijn",
         "“what time is it?”, “what day is it?”" to "“what time is it?”, “what day is it?”",
         "“what’s the weather like?”, “will it rain today?”, “do I need an umbrella?”: Jarvis says the temperature, whether rain is coming and tomorrow’s forecast, and shows the same screen" to "“what’s the weather like?”, “hoe is het weer?”, “gaat het vandaag regenen?”, “heb ik een paraplu nodig?”: Jarvis zegt de temperatuur, of er regen aankomt en het weer van morgen, en toont hetzelfde scherm",

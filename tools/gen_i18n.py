@@ -87,6 +87,12 @@ words.update({
     "\u201cshow me a QR code for your settings page\u201d (Jarvis shows a code that opens the settings page)": "\u201cshow me a QR code for your settings page\u201d (Jarvis toont een code die de instellingenpagina opent)",
     "\u201cnext song\u201d, \u201cstop the music\u201d, \u201cwhat is this song?\u201d, or the Stop and Next buttons in this app": "\u201cnext song\u201d, \u201cstop the music\u201d, \u201cwhat is this song?\u201d, of de knoppen Stop en Volgende in deze app",
     "\u201cstop the radio\u201d, \u201cstop\u201d, or the Stop button in this app": "\u201cstop the radio\u201d, \u201cstop\u201d, of de knop Stop in deze app",
+    # Chat mode card (version 2.52); its title and text come from the landing page's list
+    "Chat mode on: Jarvis talks without tools": "Praatmodus aan: Jarvis praat zonder tools", "Chat mode off: all tools are back": "Praatmodus uit: alle tools zijn terug",
+    "Could not reach the backend: chat mode not changed": "Kan de backend niet bereiken: praatmodus niet gewijzigd",
+    # Phone and watch battery card (version 2.55); its title and texts come from the landing page's list
+    "Battery alerts on": "Batterijmeldingen aan", "Battery alerts off": "Batterijmeldingen uit",
+    "Could not reach the backend: battery alerts not changed": "Kan de backend niet bereiken: batterijmeldingen niet gewijzigd",
 })
 
 # Jarvis v2 (V2*.kt): added only where the lists above have no Dutch yet, so the classic app's wording never changes

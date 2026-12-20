@@ -26,6 +26,8 @@ class DemoRobot(private val photo: () -> ByteArray = { ByteArray(0) }) {
     private var eyes = false
     private var volume = 70
     private var musicOn = true
+    private var chatOn = false   // the backend's chat mode (no tools for the brain)
+    private var devBatOn = true   // the backend's phone and watch battery alerts
     private var song = 0
     private var musicResumeAt = 0L
 
@@ -44,6 +46,22 @@ class DemoRobot(private val photo: () -> ByteArray = { ByteArray(0) }) {
             path.endsWith("/api/music/control") -> json(musicControl(req))
             path.endsWith("/api/music") -> json(musicJson())
             path.endsWith("/api/dcim") -> json("{\"ok\":true}")
+            path.endsWith("/api/devbattery") -> {
+                if (post) {
+                    val buf = okio.Buffer()
+                    req.body?.writeTo(buf)
+                    runCatching { JSONObject(buf.readUtf8()) }.getOrNull()?.takeIf { it.has("enabled") }?.let { devBatOn = it.optBoolean("enabled") }
+                }
+                json("{\"enabled\":$devBatOn,\"low\":15,\"ha\":true,\"devices\":[{\"name\":\"Galaxy Watch7\",\"kind\":\"watch\",\"level\":12,\"charging\":false},{\"name\":\"Galaxy Z Fold7\",\"kind\":\"fold\",\"level\":64,\"charging\":true}]}")
+            }
+            path.endsWith("/api/chatmode") -> {
+                if (post) {
+                    val buf = okio.Buffer()
+                    req.body?.writeTo(buf)
+                    runCatching { JSONObject(buf.readUtf8()) }.getOrNull()?.takeIf { it.has("on") }?.let { chatOn = it.optBoolean("on") }
+                }
+                json("{\"on\":$chatOn}")
+            }
             // ---- the robot
             path == "/api/status" -> json(status().toString())
             path == "/api/net" -> {   // made-up traffic that grows like a robot talking now and then

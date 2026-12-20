@@ -101,6 +101,23 @@ class RobotViewModel(app: Application) : AndroidViewModel(app) {
         private set
     private var haCheckedAt = 0L
 
+    /** Chat mode on the backend (the brain gets no tools, so it can only talk): null = no backend, an older backend without chat mode, or not asked yet; the
+     *  Chat mode card shows only when it is known. Asked every 10 seconds with the status, and right after the switch is used. */
+    var chatMode by mutableStateOf<Boolean?>(null)
+        private set
+    var chatFeedback by mutableStateOf<Feedback?>(null)
+        private set
+    private var chatCheckedAt = 0L
+
+    /** Phone and watch battery on the backend (Jarvis says when the Galaxy Watch or Fold is almost empty): null = no backend or an older one without it. Asked every 30 s. */
+    var devBattery by mutableStateOf<DevBattery?>(null)
+        private set
+    var devBatteryFeedback by mutableStateOf<Feedback?>(null)
+        private set
+    private var devBatCheckedAt = 0L
+    private var devBatBusyUntil = 0L
+    private var chatBusyUntil = 0L   // just switched: a slow older answer must not flip the switch back
+
     /** The backend's music module (null = not on or not asked yet): the Music card shows while it is on. Asked every 4 seconds while the app is on screen. */
     var music by mutableStateOf<MusicStatus?>(null)
         private set
@@ -174,6 +191,8 @@ class RobotViewModel(app: Application) : AndroidViewModel(app) {
         refreshing = true
         musicCheckedAt = 0L
         haCheckedAt = 0L
+        chatCheckedAt = 0L
+        devBatCheckedAt = 0L
         val current = api
         viewModelScope.launch {
             runCatching { withContext(Dispatchers.IO) { current.status() } }.onSuccess { s ->
@@ -183,6 +202,8 @@ class RobotViewModel(app: Application) : AndroidViewModel(app) {
                     failures = 0
                     loadHaOk(current, s)
                     loadMusic(current, s)
+                    loadChatMode(current, s)
+                    loadDevBattery(current, s)
                 }
             }
             runCatching { withContext(Dispatchers.IO) { current.settings() } }.onSuccess {
@@ -235,6 +256,12 @@ class RobotViewModel(app: Application) : AndroidViewModel(app) {
         musicMisses = 0
         haMisses = 0
         musicCheckedAt = 0L
+        chatMode = null
+        chatFeedback = null
+        chatCheckedAt = 0L
+        devBattery = null
+        devBatteryFeedback = null
+        devBatCheckedAt = 0L
         releaseAll()
         if (pollJob?.isActive == true) loadSettings()
     }
@@ -290,6 +317,8 @@ class RobotViewModel(app: Application) : AndroidViewModel(app) {
                 loadBackendPin(current, it)
                 loadHaOk(current, it)
                 loadMusic(current, it)
+                loadChatMode(current, it)
+                loadDevBattery(current, it)
                 failures = 0
                 sleepingNow = false
                 if (!online) {
@@ -543,6 +572,81 @@ class RobotViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             runCatching { withContext(Dispatchers.IO) { current.musicControl(url, action) } }
             musicCheckedAt = 0L
+        }
+    }
+
+    private fun loadChatMode(current: RobotApi, s: Status) {
+        val url = panelUrlOf(s)
+        if (url.isEmpty()) {
+            chatMode = null
+            return
+        }
+        val now = System.currentTimeMillis()
+        if (now - chatCheckedAt < 10_000 || now < chatBusyUntil) return
+        chatCheckedAt = now
+        viewModelScope.launch {
+            val r = runCatching { withContext(Dispatchers.IO) { current.panelJson(url, "api/chatmode") } }.getOrNull() ?: return@launch   // no answer: keep what is shown
+            if (current === api && System.currentTimeMillis() >= chatBusyUntil) chatMode = if (r.has("on")) r.optBoolean("on") else null   // {"available": false}: no card
+        }
+    }
+
+    /** Chat mode on or off on the backend (POST /api/chatmode {"on": …}); takes effect at the next question, no restart. */
+    fun setChatMode(on: Boolean) {
+        val current = api
+        val url = panelUrlOf(status)
+        if (url.isEmpty()) return
+        val before = chatMode
+        chatMode = on
+        chatBusyUntil = System.currentTimeMillis() + 5_000
+        viewModelScope.launch {
+            val r = runCatching { withContext(Dispatchers.IO) { current.panelJson(url, "api/chatmode", JSONObject().put("on", on)) } }.getOrNull()
+            if (current !== api) return@launch
+            if (r != null && r.has("on")) {
+                chatMode = r.optBoolean("on")
+                chatFeedback = Feedback(true, if (r.optBoolean("on")) "Chat mode on: Jarvis talks without tools" else "Chat mode off: all tools are back")
+            } else {
+                chatMode = before
+                chatFeedback = Feedback(false, "Could not reach the backend: chat mode not changed")
+            }
+            chatBusyUntil = 0L
+        }
+    }
+
+    private fun loadDevBattery(current: RobotApi, s: Status) {
+        val url = panelUrlOf(s)
+        if (url.isEmpty()) {
+            devBattery = null
+            return
+        }
+        val now = System.currentTimeMillis()
+        if (now - devBatCheckedAt < 30_000 || now < devBatBusyUntil) return
+        devBatCheckedAt = now
+        viewModelScope.launch {
+            val r = runCatching { withContext(Dispatchers.IO) { current.panelJson(url, "api/devbattery") } }.getOrNull() ?: return@launch
+            if (current === api && System.currentTimeMillis() >= devBatBusyUntil) devBattery = DevBattery.of(r)
+        }
+    }
+
+    /** Battery alerts on or off on the backend (POST /api/devbattery {"enabled": …}). */
+    fun setDevBattery(on: Boolean) {
+        val current = api
+        val url = panelUrlOf(status)
+        if (url.isEmpty()) return
+        val before = devBattery
+        devBattery = before?.copy(enabled = on)
+        devBatBusyUntil = System.currentTimeMillis() + 5_000
+        viewModelScope.launch {
+            val r = runCatching { withContext(Dispatchers.IO) { current.panelJson(url, "api/devbattery", JSONObject().put("enabled", on)) } }.getOrNull()
+            if (current !== api) return@launch
+            val got = r?.let { DevBattery.of(it) }
+            if (got != null) {
+                devBattery = got
+                devBatteryFeedback = Feedback(true, if (got.enabled) "Battery alerts on" else "Battery alerts off")
+            } else {
+                devBattery = before
+                devBatteryFeedback = Feedback(false, "Could not reach the backend: battery alerts not changed")
+            }
+            devBatBusyUntil = 0L
         }
     }
 

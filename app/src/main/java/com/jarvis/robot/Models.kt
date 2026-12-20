@@ -178,6 +178,8 @@ private val LABELS = mapOf(
     "wake_chirp" to "Wake chirp",
     "subtitle_style" to "Spoken text style",
     "idle_clock_min" to "Idle clock after",
+    "clock_face" to "Idle clock face",
+    "claude_layout" to "Claude usage screen",
     "quiet_start" to "Quiet hours start",
     "quiet_end" to "Quiet hours end",
     "talk_motion" to "Move while talking",
@@ -258,6 +260,27 @@ fun panelUrlOf(s: Status?): String {
 /** Does Jarvis talk to an own server that has a control panel (the Advanced page)? */
 fun hasPanel(s: Status?): Boolean = panelUrlOf(s).isNotEmpty()
 
+/** One phone or watch battery as the backend reads it from Home Assistant. */
+data class DeviceBattery(val name: String, val kind: String, val level: Int?, val charging: Boolean)
+
+/** The backend's phone and watch battery tracking (GET /api/devbattery): the switch, the threshold and the devices it sees. */
+data class DevBattery(val enabled: Boolean, val low: Int, val haOk: Boolean, val devices: List<DeviceBattery>) {
+    companion object {
+        /** null for an answer without "enabled" (an older backend says {"available": false}). */
+        fun of(o: org.json.JSONObject): DevBattery? {
+            if (!o.has("enabled")) return null
+            val list = mutableListOf<DeviceBattery>()
+            o.optJSONArray("devices")?.let { arr ->
+                for (i in 0 until arr.length()) {
+                    val d = arr.optJSONObject(i) ?: continue
+                    list.add(DeviceBattery(d.optString("name"), d.optString("kind"), if (d.isNull("level")) null else d.optInt("level"), d.optBoolean("charging")))
+                }
+            }
+            return DevBattery(o.optBoolean("enabled"), o.optInt("low", 15), o.optBoolean("ha", true), list)
+        }
+    }
+}
+
 fun fmtAudio(s: Status): String {
     if (s.audioInHz <= 0) return "--"
     val inK = trimKhz(s.audioInHz)
@@ -285,7 +308,7 @@ val SETTINGS_GROUPS = listOf(
     ),
     SettingsGroup("Face and movement", listOf("talk_motion", "talk_power", "talk_alternate", "face_power", "face_deadzone", "follow_ms", "face_invert", "eyes_range", "eyes_range_y", "eyes_invert"), true),
     SettingsGroup("Audio and wake word", listOf("mic_gain_db", "wake_threshold", "wake_chirp"), true),
-    SettingsGroup("Screen and quiet hours", listOf("subtitle_style", "idle_clock_min", "quiet_start", "quiet_end"), true),
+    SettingsGroup("Screen and quiet hours", listOf("subtitle_style", "idle_clock_min", "clock_face", "claude_layout", "quiet_start", "quiet_end"), true),
     SettingsGroup("Weather", listOf("weather_city"), false),
     SettingsGroup("Camera", listOf("camera_af", "camera_brightness", "camera_saturation"), false),
     SettingsGroup("Visualizer", listOf("visualizer_mode", "music_visualizer", "music_icon"), false),

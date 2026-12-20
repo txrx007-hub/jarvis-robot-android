@@ -377,6 +377,58 @@ fun FollowCard(status: Status?, onFollow: (on: Boolean) -> Unit, onFace: () -> U
     }
 }
 
+/** Chat mode on the backend: on = the brain gets no tools, so it only talks (faster, about half the tokens). Shown only when the backend reports it. */
+@Composable
+fun ChatModeCard(on: Boolean?, feedback: Feedback?, onChange: (Boolean) -> Unit) {
+    if (on == null) return
+    val p = LocalPalette.current
+    JCard {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text("Chat mode", fontWeight = FontWeight.SemiBold, color = p.text)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(if (on) "On" else "Off", color = if (on) p.accent else p.muted, fontSize = 13.sp)
+                Switch(checked = on, onCheckedChange = onChange, colors = jSwitchColors())
+            }
+        }
+        Text(
+            "On: Jarvis only talks, without tools (no web search, camera, Home Assistant or robot settings through the brain), so answers come faster and use about half the tokens. " +
+                "The time, lights, music, radio, the plane radar and the weather screen by voice still work. Off: normal, with all tools.",
+            color = p.muted,
+            fontSize = 13.sp,
+        )
+        feedback?.let { Text(it.text, color = if (it.ok) p.success else p.danger, fontSize = 13.sp) }
+    }
+}
+
+/** Phone and watch battery: Jarvis says when the Galaxy Watch or Fold is almost empty (the backend reads them from Home Assistant). Shown only when the backend has it. */
+@Composable
+fun DevBatteryCard(s: DevBattery?, feedback: Feedback?, onChange: (Boolean) -> Unit) {
+    if (s == null) return
+    val p = LocalPalette.current
+    JCard {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text("Phone and watch battery", fontWeight = FontWeight.SemiBold, color = p.text)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(if (s.enabled) "On" else "Off", color = if (s.enabled) p.accent else p.muted, fontSize = 13.sp)
+                Switch(checked = s.enabled, onCheckedChange = onChange, colors = jSwitchColors())
+            }
+        }
+        Text("On: when your Galaxy Watch or Fold is almost empty and not charging, Jarvis says so once (not at night). Off: no tracking, no alerts.", color = p.muted, fontSize = 13.sp)
+        when {
+            !s.haOk -> Text("Home Assistant does not answer.", color = p.muted, fontSize = 13.sp)
+            s.devices.isEmpty() -> Text("No watch or Fold in Home Assistant yet: install the Home Assistant app on the phone and its Wear OS app on the watch.", color = p.muted, fontSize = 13.sp)
+            else -> for (d in s.devices) {
+                Text(
+                    "${d.name}: ${d.level?.let { "$it%" } ?: "?"}${if (d.charging) " (charging)" else ""}",
+                    color = if (d.level != null && d.level < s.low && !d.charging) p.danger else p.text,
+                    fontSize = 13.sp,
+                )
+            }
+        }
+        feedback?.let { Text(it.text, color = if (it.ok) p.success else p.danger, fontSize = 13.sp) }
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PowerCard(
